@@ -487,7 +487,7 @@ var ROOMS = [
     airbnb:null },
   { code:"A4", name:"Garnet", unit:"A",
     title:"Sunstone House-Garnet rm- transit, wifi, Kitchen",
-    bed:"Twin bed · A/C", price:1100, status:"booked", statusLabel:"Booked through Dec 31 · Opens Jan 1",
+    bed:"Twin bed · A/C", price:1100, status:"booked", statusLabel:"Booked through Dec 31 · Opens Jan 2",
     img:"assets/garnet.jpg", img2:"assets/garnet-2.jpg", housePhoto:false,
     rentredi: RENTREDI, sqft:107,
     rating:{ stars:"4.89", count:9 },
@@ -537,7 +537,7 @@ var ROOMS = [
     title:"Sunstone House-Kunzite Rm-petite, kitchen, transit",
     bed:"Twin bed · Petite room", price:1050, status:"soon", statusLabel:"Booked through Dec 1 · Opens Dec 2",
     img:"assets/kunzite.jpg", img2:null, housePhoto:false,
-    rentredi: RENTREDI, sqft:79,
+    rentredi:"https://app.rentredi.com/listingDetails/nP26V74aCEU7MQTvePxpmJXlaKL2/-LOnUk-N7JEKTA-7EGj0/C5", sqft:79,
     rating:{ stars:"5.0", count:12 },
     desc:"A petite twin room near the dining room and the kitchen — small, quiet, and one of the most affordable rooms in the house. Ideal for one person on a monthly stay near transit.",
     airbnb:"https://airbnb.com/h/sunstonec05" },
@@ -545,7 +545,7 @@ var ROOMS = [
     title:"Sunstone House Azurite Rm-Quiet, Fast Wi-Fi, W/D",
     bed:"Single bed · Desk", price:null, status:"private", statusLabel:"Private contract — month-to-month",
     img:"assets/azurite.jpg", img2:"assets/azurite-2.jpg", housePhoto:false,
-    rentredi:"https://app.rentredi.com/listingDetails/nP26V74aCEU7MQTvePxpmJXlaKL2/-LOnUk-N7JEKTA-7EGj0/C6", sqft:98, floor:2,
+    rentredi: RENTREDI, sqft:98, floor:2,
     rating:{ stars:"5.0", count:7 },
     desc:"A quiet single room with a desk under big windows, fast Wi-Fi, and plenty of storage. A work-ready setup steps from the laundry — rated 5.0 by seven guests.",
     airbnb:"https://www.airbnb.com/rooms/807167221557469880" }
@@ -680,19 +680,19 @@ renderRooms();
    The page works exactly the same without it. */
 (function () {
   var RENTREDI_MAIN = "https://app.rentredi.com/listingDetails/nP26V74aCEU7MQTvePxpmJXlaKL2";
-  var AS_OF = "2026-11-29";
+  var AS_OF = "2026-11-30";
   var AGENT_ROOMS = [
     { code: "A1", name: "Coral", unit: "A", bed: "Queen bed, sink and vanity", price: 1350, sqft: 220, floor: null, desk: true, status: "private", statusLabel: "Private contract until mid-January 2027", apply: RENTREDI_MAIN },
     { code: "A2", name: "Opal", unit: "A", bed: "Queen bed, remodeled", price: 1300, sqft: 160, floor: 2, desk: true, status: "open", statusLabel: "Open now", apply: "https://app.rentredi.com/listingDetails/nP26V74aCEU7MQTvePxpmJXlaKL2/-LOnUk-N7JEKTA-7EGj0/A2" },
     { code: "A3", name: "Larimar", unit: "A", bed: "Private room, desk", price: null, sqft: 105, floor: null, desk: true, status: "private", statusLabel: "Private contract \u2014 month-to-month", apply: RENTREDI_MAIN },
-    { code: "A4", name: "Garnet", unit: "A", bed: "Twin bed, A/C", price: 1100, sqft: 107, floor: null, desk: true, status: "booked", statusLabel: "Booked through Dec 31 \u00b7 Opens Jan 1", apply: RENTREDI_MAIN },
+    { code: "A4", name: "Garnet", unit: "A", bed: "Twin bed, A/C", price: 1100, sqft: 107, floor: null, desk: true, status: "booked", statusLabel: "Booked through Dec 31 \u00b7 Opens Jan 2", apply: RENTREDI_MAIN },
     { code: "A5", name: "Apatite", unit: "A", bed: "Queen bed, remodeled", price: null, sqft: 220, floor: null, desk: true, status: "private", statusLabel: "Private contract \u2014 month-to-month", apply: RENTREDI_MAIN },
     { code: "C1", name: "Sapphire", unit: "C", bed: "Queen bed, sink and vanity, walk-in closet", price: 1350, sqft: 220, floor: 2, desk: true, status: "booked", statusLabel: "Booked through Dec 6 \u00b7 Opens Dec 7", apply: "https://app.rentredi.com/listingDetails/nP26V74aCEU7MQTvePxpmJXlaKL2/-LOnUk-N7JEKTA-7EGj0/C1" },
     { code: "C2", name: "Emerald", unit: "C", bed: "Queen bed, workspace", price: 1300, sqft: 160, floor: 2, desk: true, status: "open", statusLabel: "Open now", apply: "https://app.rentredi.com/listingDetails/nP26V74aCEU7MQTvePxpmJXlaKL2/-LOnUk-N7JEKTA-7EGj0/C2" },
     { code: "C3", name: "Pyrite", unit: "C", bed: "Private room, A/C", price: null, sqft: 106, floor: null, desk: true, status: "private", statusLabel: "Private contract \u2014 month-to-month", apply: RENTREDI_MAIN },
     { code: "C4", name: "Lapis", unit: "C", bed: "Single bed", price: 1100, sqft: 115, floor: 1, desk: true, status: "booked", statusLabel: "Booked through Dec 3 \u00b7 Opens Dec 4", apply: "https://app.rentredi.com/listingDetails/nP26V74aCEU7MQTvePxpmJXlaKL2/-LOnUk-N7JEKTA-7EGj0/C4" },
-    { code: "C5", name: "Kunzite", unit: "C", bed: "Petite twin bed, no desk", price: 1050, sqft: 79, floor: null, desk: false, status: "booked", statusLabel: "Booked through Dec 1 \u00b7 Opens Dec 2", apply: RENTREDI_MAIN },
-    { code: "C6", name: "Azurite", unit: "C", bed: "Single bed, desk", price: 1100, sqft: 98, floor: 2, desk: true, status: "private", statusLabel: "Private contract \u2014 month-to-month", apply: "https://app.rentredi.com/listingDetails/nP26V74aCEU7MQTvePxpmJXlaKL2/-LOnUk-N7JEKTA-7EGj0/C6" }
+    { code: "C5", name: "Kunzite", unit: "C", bed: "Petite twin bed, no desk", price: 1050, sqft: 79, floor: null, desk: false, status: "booked", statusLabel: "Booked through Dec 1 \u00b7 Opens Dec 2", apply: "https://app.rentredi.com/listingDetails/nP26V74aCEU7MQTvePxpmJXlaKL2/-LOnUk-N7JEKTA-7EGj0/C5" },
+    { code: "C6", name: "Azurite", unit: "C", bed: "Single bed, desk", price: 1100, sqft: 98, floor: 2, desk: true, status: "private", statusLabel: "Private contract \u2014 month-to-month", apply: RENTREDI_MAIN }
   ];
 
   function publicRoom(r) {
