@@ -72,6 +72,7 @@
     </div>
     <div id="foundCard">
       <p class="found" id="foundText"></p>
+      <p class="found" id="foundCode" style="margin-top:0"></p>
       <label class="agree"><input type="checkbox" id="volBox">
         I volunteer to assist with compliance — I'll add my home
         address, phone, and license plate for the City register.</label>
@@ -250,6 +251,9 @@
           document.getElementById('lookupEntry').style.display = 'none';
           document.getElementById('foundText').textContent =
             'We found your booking: ' + matchSummary(res) + '.';
+          document.getElementById('foundCode').textContent = (via === 'booking')
+            ? 'Reservation code: ' + raw.toUpperCase()
+            : 'Direct booking · phone ending ' + digits.slice(-4);
           document.getElementById('foundCard').style.display = 'block';
         } else if (next) {
           attempt(next, null);
@@ -314,6 +318,7 @@
   document.getElementById('noBtn').addEventListener('click', function () {
     pendingMatch = null;
     document.getElementById('foundCard').style.display = 'none';
+    document.getElementById('foundCode').textContent = '';
     document.getElementById('lookupEntry').style.display = 'block';
     showMsg('formMsg', '');
     document.getElementById('volBox').checked = false;
