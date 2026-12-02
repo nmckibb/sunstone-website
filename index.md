@@ -22,7 +22,7 @@ Availability as of November 17, 2026.
 - **Lapis (Unit C4)** — $1,100/mo — single bed, 115 sq ft, floor 1 — opens Dec 4
 - **Garnet (Unit A4)** — $1,100/mo — twin bed, 107 sq ft, A/C — opens Jan 2, 2027
 - **Sapphire (Unit C1)** — $1,350/mo — queen bed, 220 sq ft, sink vanity, walk-in closet, floor 2 — opens Dec 7
-- **Kunzite (Unit C5)** — $1,050/mo — petite twin bed, 79 sq ft, no desk — opens Dec 2
+- **Kunzite (Unit C5)** — $1,050/mo — petite twin bed, 79 sq ft, no desk — booked through Jan 1, opens Jan 4, 2027
 
 ### Private contract
 
