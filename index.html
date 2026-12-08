@@ -503,7 +503,7 @@ var ROOMS = [
     airbnb:null },
   { code:"C1", name:"Sapphire", unit:"C",
     title:"Sunstone House - Sapphire Rm-sink vanity, walkable",
-    bed:"Queen bed · Sink & vanity", price:1350, status:"soon", statusLabel:"Booked through Dec 7 · Opens Dec 8",
+    bed:"Queen bed · Sink & vanity", price:1350, status:"open", statusLabel:"Open now",
     img:"assets/sapphire.jpg", img2:"assets/sapphire-2.jpg", housePhoto:false,
     rentredi:"https://app.rentredi.com/listingDetails/nP26V74aCEU7MQTvePxpmJXlaKL2/-LOnUk-N7JEKTA-7EGj0/C1", sqft:220, floor:2,
     rating:{ stars:"4.89", count:9 },
@@ -535,7 +535,7 @@ var ROOMS = [
     airbnb:"https://www.airbnb.com/rooms/806509557115505125" },
   { code:"C5", name:"Kunzite", unit:"C",
     title:"Sunstone House-Kunzite Rm-petite, kitchen, transit",
-    bed:"Twin bed · Petite room", price:1050, status:"booked", statusLabel:"Booked through Jan 2 · Opens Jan 4",
+    bed:"Twin bed · Petite room", price:1050, status:"booked", statusLabel:"Booked through Jan 2", noApply:true,
     img:"assets/kunzite.jpg", img2:null, housePhoto:false,
     rentredi:"https://app.rentredi.com/listingDetails/nP26V74aCEU7MQTvePxpmJXlaKL2/-LOnUk-N7JEKTA-7EGj0/C5", sqft:79,
     rating:{ stars:"5.0", count:12 },
@@ -565,6 +565,11 @@ function sizeFloorSpans(room){
   return s;
 }
 function applyURL(room){ return room.rentredi || RENTREDI; }
+/* Nathan, 2026-12-08: private-contract rooms carry no Apply button —
+   their availability dates aren't known. A room can also opt out
+   individually with noApply (Kunzite: booked, next availability
+   undecided, and its RentRedi listing is unlisted). */
+function showApply(room){ return room.status !== "private" && !room.noApply; }
 
 function cardHTML(room){
   var price = room.price
@@ -589,7 +594,7 @@ function cardHTML(room){
       price +
       '<div class="card-actions">' +
         '<button class="btn btn-ghost btn-small" data-details="' + room.code + '">Details</button>' +
-        '<a class="btn btn-accent btn-small" href="' + applyURL(room) + '" target="_blank" rel="noopener">Apply</a>' +
+        (showApply(room) ? '<a class="btn btn-accent btn-small" href="' + applyURL(room) + '" target="_blank" rel="noopener">Apply</a>' : '') +
         airbnbBtn +
       '</div></div></article>';
 }
@@ -649,7 +654,7 @@ function openModal(code){
     : room.askPrice
     ? '<span class="price-private">Monthly rate on request — email us or apply on RentRedi to confirm. Zero deposit, first month through RentRedi after approval.</span>'
     : '<span class="price-private">Private contract — pricing on request. Zero deposit, first month through RentRedi after approval.</span>';
-  var actions = '<a class="btn btn-accent" href="' + applyURL(room) + '" target="_blank" rel="noopener">Apply &amp; pay on RentRedi</a>';
+  var actions = showApply(room) ? '<a class="btn btn-accent" href="' + applyURL(room) + '" target="_blank" rel="noopener">Apply &amp; pay on RentRedi</a>' : '';
   if(room.airbnb){
     actions += '<a class="btn btn-ghost" href="' + room.airbnb + '" target="_blank" rel="noopener">View on Airbnb</a>';
   } else {
@@ -680,19 +685,19 @@ renderRooms();
    The page works exactly the same without it. */
 (function () {
   var RENTREDI_MAIN = "https://app.rentredi.com/listingDetails/nP26V74aCEU7MQTvePxpmJXlaKL2";
-  var AS_OF = "2026-12-04";
+  var AS_OF = "2026-12-08";
   var AGENT_ROOMS = [
-    { code: "A1", name: "Coral", unit: "A", bed: "Queen bed, sink and vanity", price: 1350, sqft: 220, floor: null, desk: true, status: "private", statusLabel: "Private contract until mid-January 2027", apply: RENTREDI_MAIN },
+    { code: "A1", name: "Coral", unit: "A", bed: "Queen bed, sink and vanity", price: 1350, sqft: 220, floor: null, desk: true, status: "private", statusLabel: "Private contract until mid-January 2027", apply: null },
     { code: "A2", name: "Opal", unit: "A", bed: "Queen bed, remodeled", price: 1300, sqft: 160, floor: 2, desk: true, status: "open", statusLabel: "Open now", apply: "https://app.rentredi.com/listingDetails/nP26V74aCEU7MQTvePxpmJXlaKL2/-LOnUk-N7JEKTA-7EGj0/A2" },
-    { code: "A3", name: "Larimar", unit: "A", bed: "Private room, desk", price: null, sqft: 105, floor: null, desk: true, status: "private", statusLabel: "Private contract \u2014 month-to-month", apply: RENTREDI_MAIN },
+    { code: "A3", name: "Larimar", unit: "A", bed: "Private room, desk", price: null, sqft: 105, floor: null, desk: true, status: "private", statusLabel: "Private contract \u2014 month-to-month", apply: null },
     { code: "A4", name: "Garnet", unit: "A", bed: "Twin bed, A/C", price: 1100, sqft: 107, floor: null, desk: true, status: "booked", statusLabel: "Booked through Dec 31 \u00b7 Opens Jan 2", apply: RENTREDI_MAIN },
-    { code: "A5", name: "Apatite", unit: "A", bed: "Queen bed, remodeled", price: null, sqft: 220, floor: null, desk: true, status: "private", statusLabel: "Private contract \u2014 month-to-month", apply: RENTREDI_MAIN },
-    { code: "C1", name: "Sapphire", unit: "C", bed: "Queen bed, sink and vanity, walk-in closet", price: 1350, sqft: 220, floor: 2, desk: true, status: "booked", statusLabel: "Booked through Dec 7 \u00b7 Opens Dec 8", apply: "https://app.rentredi.com/listingDetails/nP26V74aCEU7MQTvePxpmJXlaKL2/-LOnUk-N7JEKTA-7EGj0/C1" },
+    { code: "A5", name: "Apatite", unit: "A", bed: "Queen bed, remodeled", price: null, sqft: 220, floor: null, desk: true, status: "private", statusLabel: "Private contract \u2014 month-to-month", apply: null },
+    { code: "C1", name: "Sapphire", unit: "C", bed: "Queen bed, sink and vanity, walk-in closet", price: 1350, sqft: 220, floor: 2, desk: true, status: "open", statusLabel: "Open now", apply: "https://app.rentredi.com/listingDetails/nP26V74aCEU7MQTvePxpmJXlaKL2/-LOnUk-N7JEKTA-7EGj0/C1" },
     { code: "C2", name: "Emerald", unit: "C", bed: "Queen bed, workspace", price: 1300, sqft: 160, floor: 2, desk: true, status: "open", statusLabel: "Open now", apply: "https://app.rentredi.com/listingDetails/nP26V74aCEU7MQTvePxpmJXlaKL2/-LOnUk-N7JEKTA-7EGj0/C2" },
-    { code: "C3", name: "Pyrite", unit: "C", bed: "Private room, A/C", price: null, sqft: 106, floor: null, desk: true, status: "private", statusLabel: "Private contract \u2014 month-to-month", apply: RENTREDI_MAIN },
+    { code: "C3", name: "Pyrite", unit: "C", bed: "Private room, A/C", price: null, sqft: 106, floor: null, desk: true, status: "private", statusLabel: "Private contract \u2014 month-to-month", apply: null },
     { code: "C4", name: "Lapis", unit: "C", bed: "Single bed", price: 1100, sqft: 115, floor: 1, desk: true, status: "booked", statusLabel: "Booked through Dec 17 \u00b7 Opens Dec 18", apply: "https://app.rentredi.com/listingDetails/nP26V74aCEU7MQTvePxpmJXlaKL2/-LOnUk-N7JEKTA-7EGj0/C4" },
-    { code: "C5", name: "Kunzite", unit: "C", bed: "Petite twin bed, no desk", price: 1050, sqft: 79, floor: null, desk: false, status: "booked", statusLabel: "Booked through Jan 2 \u00b7 Opens Jan 4", apply: "https://app.rentredi.com/listingDetails/nP26V74aCEU7MQTvePxpmJXlaKL2/-LOnUk-N7JEKTA-7EGj0/C5" },
-    { code: "C6", name: "Azurite", unit: "C", bed: "Single bed, desk", price: 1100, sqft: 98, floor: 2, desk: true, status: "private", statusLabel: "Private contract \u2014 month-to-month", apply: RENTREDI_MAIN }
+    { code: "C5", name: "Kunzite", unit: "C", bed: "Petite twin bed, no desk", price: 1050, sqft: 79, floor: null, desk: false, status: "booked", statusLabel: "Booked through Jan 2", apply: null },
+    { code: "C6", name: "Azurite", unit: "C", bed: "Single bed, desk", price: 1100, sqft: 98, floor: 2, desk: true, status: "private", statusLabel: "Private contract \u2014 month-to-month", apply: null }
   ];
 
   function publicRoom(r) {
