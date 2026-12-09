@@ -28,7 +28,7 @@ Availability as of December 4, 2026.
 
 - **Coral (Unit A1)** — $1,350/mo — queen bed, 220 sq ft, walk-in closet, ample desk, sink/vanity — private contract until mid-January 2027
 - **Azurite (Unit C6)** — $1,100/mo — single bed, 98 sq ft, desk, floor 2 — private contract
-- **Pyrite (Unit C3, 106 sq ft), Larimar (Unit A3, 105 sq ft), Apatite (Unit A5, 220 sq ft)** — private contract, month-to-month — pricing on request
+- **Pyrite (Unit C3, 106 sq ft), Larimar (Unit A3, 105 sq ft), Apatite (Unit A5, 220 sq ft)**, each with a desk — private contract, month-to-month — pricing on request
 
 A third unit of five rooms is coming soon — names and details to follow.
 
