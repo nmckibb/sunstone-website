@@ -667,7 +667,13 @@ function openModal(code){
   else { img2.hidden = true; img2.removeAttribute("src"); }
   var gal = document.getElementById("m-gallery");
   if(room.gallery && room.gallery.length){
-    gal.innerHTML = room.gallery.map(function(src){ return '<img src="' + src + '" alt="The ' + room.name + ' room at Sunstone House" style="width:100%;object-fit:cover;display:block" loading="lazy" />'; }).join("");
+    gal.innerHTML = room.gallery.map(function(src){ return '<img data-gallery-src="' + src + '" alt="The ' + room.name + ' room at Sunstone House" style="width:100%;object-fit:cover;display:block" loading="lazy" />'; }).join("");
+    gal.querySelectorAll("img[data-gallery-src]").forEach(function(im){
+      fetch(im.getAttribute("data-gallery-src")).then(function(r){ return r.text(); }).then(function(t){
+        t = t.trim();
+        im.src = t.indexOf("/9j/") === 0 ? "data:image/jpeg;base64," + t : im.getAttribute("data-gallery-src");
+      });
+    });
     img2.hidden = true;
   } else { gal.innerHTML = ""; }
   document.getElementById("m-name").textContent = room.name + " · " + room.code;
