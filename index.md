@@ -56,3 +56,29 @@ A third unit of five rooms is coming soon — names and details to follow.
 - [About](/about.html) · [Contact](/contact.html) · [Terms](/terms.html)
 
 The street address is shared only after booking, for the safety of current guests.
+
+## Frequently asked questions
+
+**What is the minimum stay?**
+30 nights. Book 31+ days to skip Portland/Multnomah short-term lodging taxes.
+
+**What is included in the monthly rate?**
+Utilities, fast Wi-Fi, free in-unit washer/dryer, full kitchen, and free parking. Shared kitchen and common areas are cleaned weekly.
+
+**Is there a deposit?**
+Zero deposit on private contracts. You apply through RentRedi and pay your first month's rent after approval.
+
+**How do I apply?**
+Use the Apply link on the room you're interested in. Every guest is screened on behavior to protect our quiet, working household.
+
+**Who lives at Sunstone House?**
+Working professionals — med staff, rotators, students, and people on contract or term in Portland. Quiet hours are 10 PM–7 AM.
+
+**How do I get to OHSU?**
+TriMet Line 35 is about 4 blocks away, straight to South Waterfront, then the aerial tram up to OHSU on Marquam Hill. Line 75 stops one block away on Lombard and connects to the MAX Yellow Line.
+
+**Can I receive mail?**
+Yes, guests may use the house address for mail.
+
+**What if the room I want is full?**
+Email Sunventllc@gmail.com or call 503-847-9796 and ask about upcoming openings.
