@@ -10,7 +10,7 @@ Furnished monthly rooms in a shared co-living house in Kenton, North Portland, O
 
 ## Rooms
 
-Availability as of December 4, 2026.
+Availability as of December 16, 2026.
 
 ### Open now
 
@@ -21,7 +21,7 @@ Availability as of December 4, 2026.
 
 - **Lapis (Unit C4)** — $1,100/mo — single bed, desk, 115 sq ft, floor 1 — opens Dec 18
 - **Garnet (Unit A4)** — $1,100/mo — twin bed, 107 sq ft, A/C — opens Jan 2, 2027
-- **Sapphire (Unit C1)** — $1,350/mo — queen bed, 220 sq ft, sink vanity, walk-in closet, ample desk, floor 2 — open now
+- **Sapphire (Unit C1)** — $1,350/mo — queen bed, 220 sq ft, sink vanity, walk-in closet, ample desk, floor 2 — booked through Feb 20, 2027 · opens Feb 22, 2027
 - **Kunzite (Unit C5)** — $1,050/mo — petite twin bed, 79 sq ft, no desk — private contract
 
 ### Private contract
